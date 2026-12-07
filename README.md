@@ -2,6 +2,10 @@
 
 # Laravel Go Queue Consumer
 
+[![Release](https://img.shields.io/github/v/release/jeffersongoncalves/laravel-go-queue-consumer?style=flat-square)](https://github.com/jeffersongoncalves/laravel-go-queue-consumer/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/jeffersongoncalves/laravel-go-queue-consumer/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/jeffersongoncalves/laravel-go-queue-consumer/actions/workflows/tests.yml)
+[![License](https://img.shields.io/github/license/jeffersongoncalves/laravel-go-queue-consumer?style=flat-square)](LICENSE.md)
+
 A `hub` queue connection for [Laravel for Go](https://go.laravel.com): dispatching to it POSTs the job to a queue hub (`<hub>/api/jobs`, with the `X-Laravel-Queue-Token` header) instead of storing it. The hub runs the job when it's due by starting the app as `your-app queue:work hub --max-jobs=1` with the job in `QUEUE_CONSUMER_PAYLOAD` (base64), `QUEUE_CONSUMER_QUEUE` and `QUEUE_CONSUMER_ATTEMPTS`: the driver hands that one job to the worker. A released job goes back to the hub with its delay; a job that fails for good lands in the app's failed jobs, as with any driver.
 
 Go port of [jeffersongoncalves/laravel-queue-consumer](https://github.com/jeffersongoncalves/laravel-queue-consumer).
